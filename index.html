@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Monthly Budget Planner" />
+  <title>Monthly Budget Planner</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div id="splashScreen" role="status" aria-live="polite" aria-label="Loading Monthly Budget Planner">
+    <svg class="splash-waves" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,360 C300,270 540,460 860,340 C1020,280 1120,310 1200,345 L1200,600 L0,600 Z" fill="rgba(20,184,166,0.14)" />
+      <path d="M0,420 C260,350 610,500 940,390 C1070,345 1140,365 1200,390" fill="none" stroke="rgba(94,234,212,0.45)" stroke-width="2" />
+      <path d="M0,465 C340,410 660,535 1200,435" fill="none" stroke="rgba(52,211,153,0.3)" stroke-width="1.5" />
+    </svg>
+    <div id="splashParticles" class="splash-particles" aria-hidden="true"></div>
+
+    <div class="splash-stage">
+      <div class="splash-emblem-wrap">
+        <svg class="splash-orbit-ring" viewBox="0 0 148 148" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2dd4bf" />
+              <stop offset="65%" stop-color="#10b981" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="74" cy="74" r="68" fill="none" stroke="url(#orbitGrad)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="165 265" />
+        </svg>
+
+        <svg width="112" height="112" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="splashShieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#14b8a6" />
+              <stop offset="100%" stop-color="#0f2942" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="#ffffff" />
+          <circle cx="60" cy="60" r="50" fill="url(#splashShieldBg)" />
+          <path d="M60 22 L88 32 V56 C88 74 75 88 60 95 C45 88 32 74 32 56 V32 Z" fill="rgba(255,255,255,0.12)" stroke="#a7f3d0" stroke-width="2.4" />
+          <path d="M41 42 L44 45 L49 39" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M41 51 L44 54 L49 48" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M41 60 L44 63 L49 57" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="55" y="59" width="6" height="14" rx="1.5" fill="#5eead4" />
+          <rect x="64" y="52" width="6" height="21" rx="1.5" fill="#34d399" />
+          <rect x="73" y="44" width="6" height="29" rx="1.5" fill="#a7f3d0" />
+          <path d="M54 46 L78 33 M78 33 L70 33 M78 33 L77 41" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="60" y="86" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="sans-serif">₹</text>
+        </svg>
+
+        <span class="splash-arrow-flare" aria-hidden="true"></span>
+      </div>
+      <div class="splash-title">Monthly Budget Planner</div>
+      <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="unlockedToast" role="status" aria-live="polite">
+    <span>✓</span>
+    <span>Unlocked</span>
+  </div>
+
+  <section id="loginGate" class="hidden" aria-label="Session Login">
+    <div class="login-card">
+      <div class="login-header">
+        <svg width="72" height="72" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="loginShieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#14b8a6" />
+              <stop offset="100%" stop-color="#0f2942" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" />
+          <circle cx="60" cy="60" r="49" fill="url(#loginShieldBg)" />
+          <path d="M60 23 L87 33 V56 C87 73 74 87 60 94 C46 87 33 73 33 56 V33 Z" fill="rgba(255,255,255,0.12)" stroke="#a7f3d0" stroke-width="2.4" />
+          <path d="M41 42 L44 45 L49 39" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M41 51 L44 54 L49 48" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M41 60 L44 63 L49 57" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="55" y="59" width="6" height="14" rx="1.5" fill="#5eead4" />
+          <rect x="64" y="52" width="6" height="21" rx="1.5" fill="#34d399" />
+          <rect x="73" y="44" width="6" height="29" rx="1.5" fill="#a7f3d0" />
+          <path d="M54 46 L78 33 M78 33 L70 33 M78 33 L77 41" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="60" y="86" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="sans-serif">₹</text>
+        </svg>
+        <h1>Monthly Budget Planner</h1>
+        <p>Sign in to unlock your budget session</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="loginUsername">Username</label>
+          <input id="loginUsername" class="text-input" type="text" autocomplete="username" placeholder="Enter your username" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="loginPassword">Password</label>
+          <input id="loginPassword" class="text-input" type="password" autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+
+        <label class="checkbox-row" for="loginShowPassword">
+          <input id="loginShowPassword" type="checkbox" />
+          <span>Show Password</span>
+        </label>
+
+        <button id="loginSubmitBtn" class="btn-primary" type="submit">Unlock Budget</button>
+        <div id="loginFeedback" class="auth-feedback" role="alert" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <div id="appShell" class="hidden">
+    <header class="top-menu-bar">
+      <div class="top-menu-inner">
+        <div class="top-left-cluster">
+          <h1 class="app-title">Monthly Budget Planner</h1>
+
+          <div class="calendar-inline-group" id="calendarInlineGroup">
+            <button type="button" id="monthPrevBtn" class="month-step-btn" title="Previous Month" aria-label="Previous Month">‹</button>
+
+            <button type="button" id="calendarPillBtn" class="calendar-pill-btn" aria-expanded="false" aria-controls="calendarPopover">
+              <span aria-hidden="true">📅</span>
+              <span id="calendarPillLabel">December 17, 2026</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+
+            <button type="button" id="monthNextBtn" class="month-step-btn" title="Next Month" aria-label="Next Month">›</button>
+
+            <div id="calendarPopover" class="calendar-popover hidden" role="dialog" aria-label="Select Date">
+              <div class="cal-popover-top">
+                <select id="calYearSelect" class="cal-year-select" aria-label="Select Year"></select>
+                <button type="button" id="toggleAddYearBtn" class="add-year-btn">+ Add Year</button>
+              </div>
+
+              <div id="addYearRow" class="add-year-row hidden">
+                <input id="newYearInput" type="number" min="1900" max="2100" placeholder="1900-2100" aria-label="Year between 1900 and 2100" />
+                <button type="button" id="confirmAddYearBtn" class="add-year-confirm">Add</button>
+              </div>
+
+              <div class="cal-month-row">
+                <button type="button" id="calPopPrevMonth" class="month-step-btn" aria-label="Previous Month">‹</button>
+                <span id="calPopMonthTitle">December 2026</span>
+                <button type="button" id="calPopNextMonth" class="month-step-btn" aria-label="Next Month">›</button>
+              </div>
+
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div id="calDaysGrid" class="cal-days-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="openDrawerBtn" class="emblem-menu-btn" title="Open Menu" aria-label="Open Menu">
+          <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="topShieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#14b8a6" />
+                <stop offset="100%" stop-color="#0f2942" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" fill="url(#topShieldBg)" />
+            <path d="M60 22 L88 32 V56 C88 74 75 88 60 95 C45 88 32 74 32 56 V32 Z" fill="rgba(255,255,255,0.12)" stroke="#a7f3d0" stroke-width="2.5" />
+            <path d="M41 42 L44 45 L49 39" fill="none" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M41 51 L44 54 L49 48" fill="none" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M41 60 L44 63 L49 57" fill="none" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="55" y="59" width="6" height="14" rx="1.5" fill="#5eead4" />
+            <rect x="64" y="52" width="6" height="21" rx="1.5" fill="#34d399" />
+            <rect x="73" y="44" width="6" height="29" rx="1.5" fill="#a7f3d0" />
+            <path d="M54 46 L78 33 M78 33 L70 33 M78 33 L77 41" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="60" y="86" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="sans-serif">₹</text>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="drawerBackdrop" aria-hidden="true"></div>
+    <aside id="halfScreenDrawer" aria-label="Navigation Drawer" aria-hidden="true">
+      <div class="drawer-top">
+        <span class="drawer-heading">Menu</span>
+        <button type="button" id="closeDrawerBtn" class="drawer-close-btn" aria-label="Close Menu">×</button>
+      </div>
+      <nav class="drawer-nav-list">
+        <button type="button" class="drawer-nav-btn" data-view="settings">
+          <span class="drawer-nav-left">
+            <span>⚙️</span>
+            <span>Settings</span>
+          </span>
+          <span>›</span>
+        </button>
+        <button type="button" class="drawer-nav-btn" data-view="graph">
+          <span class="drawer-nav-left">
+            <span>📊</span>
+            <span>Graph</span>
+          </span>
+          <span>›</span>
+        </button>
+        <button type="button" class="drawer-nav-btn" data-view="trash">
+          <span class="drawer-nav-left">
+            <span>🗑️</span>
+            <span>Trash</span>
+          </span>
+          <span id="drawerTrashBadge" class="trash-count-badge">0</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main-container">
+      <div id="dashboardView">
+        <section class="summary-grid" aria-label="Budget Summary">
+          <div class="surface-card">
+            <div class="card-eyebrow">Monthly Income</div>
+            <div class="income-input-row">
+              <span class="currency-prefix">₹</span>
+              <input id="monthlyIncomeInput" class="number-input" type="number" min="0" step="500" aria-label="Monthly Income in Rupees" />
+            </div>
+            <div id="formattedIncomeSub" class="summary-subtext">₹0</div>
+          </div>
+
+          <div class="surface-card">
+            <div class="card-eyebrow">Total Budgeted</div>
+            <div id="totalBudgetedVal" class="summary-big-value">₹0</div>
+            <div id="totalBudgetedPct" class="summary-subtext">0% of monthly income</div>
+          </div>
+
+          <div class="surface-card">
+            <div class="card-eyebrow">Remaining Balance</div>
+            <div id="remainingBalanceVal" class="summary-big-value">₹0</div>
+            <div id="remainingBalanceSub" class="summary-subtext">Available surplus</div>
+          </div>
+
+          <div class="surface-card">
+            <div class="card-eyebrow">Savings Goal Target</div>
+            <div class="income-input-row">
+              <span class="currency-prefix">₹</span>
+              <input id="savingsGoalInput" class="number-input" type="number" min="0" step="500" aria-label="Savings Goal Target in Rupees" />
+            </div>
+            <div class="goal-progress-track">
+              <div id="savingsGoalBar" class="goal-progress-fill"></div>
+            </div>
+            <div id="savingsGoalSub" class="summary-subtext">0% of ₹0 target</div>
+          </div>
+        </section>
+
+        <section class="surface-card filter-card" aria-label="Search and Filter Categories">
+          <input id="searchCategoriesInput" class="text-input" type="search" placeholder="Search categories or items..." aria-label="Search categories or items" />
+          <div class="filter-controls-row">
+            <button type="button" class="filter-chip active" data-filter="all">All</button>
+            <button type="button" class="filter-chip" data-filter="over">Over Budget</button>
+            <button type="button" class="filter-chip" data-filter="under">Under Budget</button>
+            <button type="button" id="printReportBtn" class="print-report-btn">Save as PDF / Print</button>
+          </div>
+        </section>
+
+        <section id="categoriesGrid" class="categories-grid" aria-label="Budget Categories"></section>
+      </div>
+
+      <section id="settingsView" class="hidden" aria-label="Settings">
+        <div class="view-top-bar">
+          <h2 class="view-title">Settings</h2>
+          <button type="button" class="btn-secondary return-dashboard-btn">← Dashboard</button>
+        </div>
+
+        <div class="surface-card">
+          <div class="card-eyebrow">Background Color Presets</div>
+          <div class="preset-grid" id="bgPresetGrid">
+            <button type="button" class="preset-btn" data-color="#eef2f5"><span class="preset-chip" style="background:#eef2f5"></span>Soft Slate</button>
+            <button type="button" class="preset-btn" data-color="#e6f4ea"><span class="preset-chip" style="background:#e6f4ea"></span>Mint Mist</button>
+            <button type="button" class="preset-btn" data-color="#e0f2fe"><span class="preset-chip" style="background:#e0f2fe"></span>Sky Breeze</button>
+            <button type="button" class="preset-btn" data-color="#fef3c7"><span class="preset-chip" style="background:#fef3c7"></span>Warm Cream</button>
+            <button type="button" class="preset-btn" data-color="#f3e8ff"><span class="preset-chip" style="background:#f3e8ff"></span>Soft Lavender</button>
+            <button type="button" class="preset-btn" data-color="#0f172a"><span class="preset-chip" style="background:#0f172a"></span>Deep Navy</button>
+          </div>
+
+          <label class="field-label" for="customBgHexInput">Custom Background Hex Color</label>
+          <div class="income-input-row">
+            <input id="customBgColorPicker" type="color" value="#eef2f5" style="width:44px;height:40px;border:none;background:transparent;cursor:pointer;" aria-label="Pick Custom Background Color" />
+            <input id="customBgHexInput" class="text-input" type="text" maxlength="7" placeholder="#eef2f5" />
+            <button type="button" id="applyCustomBgBtn" class="add-item-btn">Apply</button>
+          </div>
+
+          <hr class="security-divider" />
+
+          <div class="card-eyebrow">Username &amp; Password Security</div>
+          <form id="securityForm" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="secUsernameInput">Username</label>
+              <input id="secUsernameInput" class="text-input" type="text" autocomplete="username" placeholder="Set username" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="secPasswordInput">Password</label>
+              <input id="secPasswordInput" class="text-input" type="password" autocomplete="new-password" placeholder="Set password (min 4 chars)" />
+            </div>
+
+            <label class="checkbox-row" for="secShowPassword">
+              <input id="secShowPassword" type="checkbox" />
+              <span>Show Password</span>
+            </label>
+
+            <button type="submit" class="btn-primary">Save Credentials &amp; Lock Session</button>
+            <div id="securityFeedback" class="auth-feedback" aria-live="polite"></div>
+          </form>
+
+          <button type="button" id="logoutTriggerBtn" class="btn-logout-outline">Logout</button>
+          <div id="logoutConfirmBox" class="confirm-inline-box hidden">
+            <div class="confirm-inline-text">Are you sure you want to log out?</div>
+            <div class="confirm-btn-row">
+              <button type="button" id="confirmLogoutYesBtn" class="btn-danger-solid">Yes, Logout</button>
+              <button type="button" id="cancelLogoutBtn" class="btn-secondary">Cancel</button>
+            </div>
+          </div>
+
+          <div id="deleteAccountSection" class="danger-zone-box">
+            <div class="danger-zone-title">Delete Account</div>
+            <p class="summary-subtext" style="margin-top:0;margin-bottom:10px;">
+              Remove saved account credentials and lock the session.
+            </p>
+            <button type="button" id="deleteAccountTriggerBtn" class="btn-danger-solid">Delete Account</button>
+
+            <div id="deleteAccountConfirmBox" class="confirm-inline-box hidden">
+              <div class="confirm-inline-text">Are you sure you want to delete your account?</div>
+              <div class="confirm-btn-row">
+                <button type="button" id="confirmDeleteAccountBtn" class="btn-danger-solid">Yes, Delete Account</button>
+                <button type="button" id="cancelDeleteAccountBtn" class="btn-secondary">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="graphView" class="hidden" aria-label="Spending Graphs">
+        <div class="view-top-bar">
+          <h2 class="view-title">Budget Graphs</h2>
+          <button type="button" class="btn-secondary return-dashboard-btn">← Dashboard</button>
+        </div>
+
+        <div class="charts-grid">
+          <div class="surface-card">
+            <div class="card-eyebrow">Category Allocation (Bar Chart)</div>
+            <div id="barChartContainer"></div>
+            <div id="barChartTooltip" class="chart-tooltip">Hover or tap a bar to inspect values</div>
+          </div>
+
+          <div class="surface-card">
+            <div class="card-eyebrow">Category Share (Donut Chart)</div>
+            <div id="donutChartContainer"></div>
+            <div id="donutChartTooltip" class="chart-tooltip">Hover or tap a segment to inspect share</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="trashView" class="hidden" aria-label="Trash">
+        <div class="view-top-bar">
+          <h2 class="view-title">Trash</h2>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="emptyTrashAllBtn" class="btn-danger-solid">Delete All</button>
+            <button type="button" class="btn-secondary return-dashboard-btn">← Dashboard</button>
+          </div>
+        </div>
+
+        <div id="trashListContainer" class="surface-card"></div>
+      </section>
+    </main>
+
+    <button type="button" id="openCreateCategoryBtn" class="fab-bottom-center" title="Create New Category" aria-label="Create New Category">+</button>
+  </div>
+
+  <div id="createCategoryModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="createCatModalTitle">
+    <div class="category-modal-card">
+      <div class="category-modal-header">
+        <div>
+          <h2 id="createCatModalTitle">Create New Category</h2>
+          <p>Add a category cap, accent color, and optional starter item</p>
+        </div>
+        <button type="button" id="closeCreateCategoryBtn" class="modal-close-x" aria-label="Close Modal">×</button>
+      </div>
+
+      <form id="createCategoryForm" class="category-modal-body" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="newCatNameInput">Category Name</label>
+          <input id="newCatNameInput" class="text-input" type="text" placeholder="e.g., Housing, Food, Health, Savings" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="newCatCapInput">Initial Allocation (₹)</label>
+          <input id="newCatCapInput" class="number-input" type="number" min="0" step="100" value="10000" />
+          <div class="slider-stepper-row" style="margin-top:8px;">
+            <button type="button" id="newCatCapDecBtn" class="step-btn" aria-label="Decrease Initial Allocation">−</button>
+            <input id="newCatCapSlider" class="budget-slider" type="range" min="0" max="250000" step="500" value="10000" aria-label="Initial Allocation Slider" />
+            <button type="button" id="newCatCapIncBtn" class="step-btn" aria-label="Increase Initial Allocation">+</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Accent Color</span>
+          <div class="swatch-picker-row">
+            <button type="button" class="color-preset-dot selected" data-swatch="#0f766e" style="background:#0f766e" aria-label="Teal"></button>
+            <button type="button" class="color-preset-dot" data-swatch="#2563eb" style="background:#2563eb" aria-label="Blue"></button>
+            <button type="button" class="color-preset-dot" data-swatch="#10b981" style="background:#10b981" aria-label="Emerald"></button>
+            <button type="button" class="color-preset-dot" data-swatch="#d97706" style="background:#d97706" aria-label="Amber"></button>
+            <button type="button" class="color-preset-dot" data-swatch="#e11d48" style="background:#e11d48" aria-label="Rose"></button>
+            <button type="button" class="color-preset-dot" data-swatch="#7c3aed" style="background:#7c3aed" aria-label="Violet"></button>
+            <input id="newCatCustomColor" type="color" value="#0f766e" title="Custom Accent Color" aria-label="Custom Accent Color" style="width:32px;height:32px;border:none;background:transparent;cursor:pointer;" />
+          </div>
+        </div>
+
+        <hr class="security-divider" style="margin:14px 0;" />
+        <div class="card-eyebrow" style="margin-bottom:8px;">Optional First Item</div>
+
+        <div class="add-item-row">
+          <input id="newCatFirstItemName" class="add-item-name" type="text" placeholder="First item name (optional)" aria-label="Optional First Item Name" />
+          <input id="newCatFirstItemAmt" class="add-item-amt" type="number" min="0" step="50" placeholder="₹ Amt" aria-label="Optional First Item Amount" />
+        </div>
+
+        <div id="createCatFeedback" class="auth-feedback" role="alert"></div>
+
+        <div class="modal-footer-actions">
+          <button type="button" id="cancelCreateCategoryBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary" style="width:auto;padding:10px 20px;">Create Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printReportSheet" aria-hidden="true"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
