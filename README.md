@@ -3,8 +3,8 @@ Monthly Budget Planner
 ​A lightweight, offline-ready Monthly Budget Planner built as a single-file Progressive Web App (PWA) for mobile and desktop devices.
 ​Key Features
 ​Responsive Design: Automatically adapts to mobile phones, tablets, and desktop screens.
-​Interactive Calendar: Leap-year-accurate date picker (1900–2100) with a custom + Add Year option and quick month steppers.
-​Budget Dashboard: Track monthly income (₹), total budgeted amount, remaining balance (surplus/deficit), and savings goal progress.
+​Interactive Calendar: Leap-year-accurate date picker with a custom + Add Year option and quick month steppers.
+​Budget Dashboard: Track monthly income , total budgeted amount, remaining balance (surplus/deficit), and savings goal progress.
 ​Category & Item Controls: Create custom categories with accent colors, budget caps, inline item editing, − / + range sliders, and quick search/filter chips (All, Over Budget, Under Budget).
 ​Menu Drawer: Tap the top-right emblem logo to open the half-screen white drawer with Settings, Graph (interactive SVG Bar & Donut charts), and Trash (Restore & Delete All).
 ​PDF / Print Report: Clean A4 print layout via Save as PDF / Print.
