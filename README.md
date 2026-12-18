@@ -1,4 +1,5 @@
-Monthly Budget Planner
+Monthly Budget Planner 
+
 ​A lightweight, offline-ready Monthly Budget Planner built as a single-file Progressive Web App (PWA) for mobile and desktop devices.
 ​Key Features
 ​Responsive Design: Automatically adapts to mobile phones, tablets, and desktop screens.
