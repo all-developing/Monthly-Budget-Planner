@@ -1,5 +1,4 @@
 Monthly Budget Planner 
-
 ​A lightweight, offline-ready Monthly Budget Planner built as a single-file Progressive Web App (PWA) for mobile and desktop devices.
 ​Key Features
 ​Responsive Design: Automatically adapts to mobile phones, tablets, and desktop screens.
@@ -15,9 +14,6 @@ Monthly Budget Planner
 ​Brute-Force Protection: Includes a temporary cooldown after multiple failed login attempts.
 ​Account & Confirmation Controls: Features a Show Password toggle, "Unlocked" confirmation banner, two-step confirmation for Logout, and a two-step Delete Account option inside Settings.
 ​How to Use
-
 ​1. Open monthly_budget_planner.html in any modern browser (or install it as a PWA / wrap as an APK).
-
 ​2. Add your monthly income, savings goal, and budget categories.
-
 ​3. (Optional) Open Menu → Settings to set a username and password to lock your planner.
