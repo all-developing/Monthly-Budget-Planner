@@ -213,14 +213,7 @@
       <div id="dashboardView">
         <section class="summary-grid" aria-label="Budget Summary">
           <div class="surface-card">
-            <div class="card-eyebrow">Monthly Income</div>
-            <div class="income-input-row">
-              <span class="currency-prefix">₹</span>
-              <input id="monthlyIncomeInput" class="number-input" type="number" min="0" step="500" aria-label="Monthly Income in Rupees" />
-            </div>
-            <div id="formattedIncomeSub" class="summary-subtext">₹0</div>
-          </div>
-
+            
           <div class="surface-card">
             <div class="card-eyebrow">Total Budgeted</div>
             <div id="totalBudgetedVal" class="summary-big-value">₹0</div>
@@ -232,7 +225,19 @@
             <div id="remainingBalanceVal" class="summary-big-value">₹0</div>
             <div id="remainingBalanceSub" class="summary-subtext">Available surplus</div>
           </div>
-
+           <div class="card-eyebrow">Monthly Income <span id="incomeMonthBadge" style="color:var(--teal-primary);font-weight:800;"></span></div>
+            <div class="income-input-row">
+              <span class="currency-prefix">₹</span>
+              <input id="monthlyIncomeInput" class="number-input" type="number" min="0" step="500" aria-label="Monthly Income in Rupees" />
+            </div>
+            <div id="formattedIncomeSub" class="summary-subtext">₹1,00,000</div>
+            <div class="summary-subtext" style="margin-top:2px;font-weight:600;color:var(--teal-primary);"></div>
+          </div>
+          <div class="surface-card">
+            <div class="card-eyebrow">Remaining Balance</div>
+            <div id="remainingBalanceVal" class="summary-big-value">₹0</div>
+            <div id="remainingBalanceSub" class="summary-subtext">Available surplus</div>
+          </div>
           <div class="surface-card">
             <div class="card-eyebrow">Savings Goal Target</div>
             <div class="income-input-row">
